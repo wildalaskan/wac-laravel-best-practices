@@ -1,59 +1,6 @@
-![Laravel best practices](/images/logo-english.png?raw=true)
-
-You might also want to check out the [real-world Laravel example application](https://github.com/alexeymezenin/laravel-realworld-example-app) and [Eloquent SQL reference](https://github.com/alexeymezenin/eloquent-sql-reference)
-
-Translations:
-
-[Nederlands](https://github.com/Protoqol/Beste-Laravel-Praktijken) (by [Protoqol](https://github.com/Protoqol))
-
-[Indonesia](indonesia.md) (by [P0rguy](https://github.com/p0rguy), [Doni Ahmad](https://github.com/donyahmd))
-
-[한국어](https://github.com/xotrs/laravel-best-practices) (by [cherrypick](https://github.com/xotrs))
-
-[日本語](japanese.md) (by [2bo](https://github.com/2bo))
-
-[简体中文](chinese.md) (by [xiaoyi](https://github.com/Shiloh520))
-
-[繁體中文](traditional-chinese.md) (by [woeichern](https://github.com/woeichern))
-
-[ภาษาไทย](thai.md) (by [kongvut sangkla](https://github.com/kongvut))
-
-[বাংলা](bangla.md) (by [Anowar Hossain](https://github.com/AnowarCST))
-
-[فارسی](persian.md) (by [amirhossein baghaie](https://github.com/ohmydevops))
-
-[Português](https://github.com/jonaselan/laravel-best-practices) (by [jonaselan](https://github.com/jonaselan))
-
-[Українська](ukrainian.md) (by [Tenevyk](https://github.com/tenevyk))
-
-[Русский](russian.md)
-
-[Tiếng Việt](https://chungnguyen.xyz/posts/code-laravel-lam-sao-cho-chuan) (by [Chung Nguyễn](https://github.com/nguyentranchung))
-
-[Español](spanish.md) (by [César Escudero](https://github.com/cedaesca))
-
-[Français](french.md) (by [Mikayil S.](https://github.com/mikayilsrt))
-
-[Polski](polish.md) (by [Karol Pietruszka](https://github.com/pietrushek))
-
-[Română](romanian.md) (by [als698](https://github.com/als698))
-
-[Türkçe](turkish.md) (by [Burak](https://github.com/ikidnapmyself))
-
-[Deutsch](german.md) (by [Sujal Patel](https://github.com/sujalpatel2209))
-
-[Italiana](italian.md) (by [Sujal Patel](https://github.com/sujalpatel2209))
-
-[Azərbaycanca](https://github.com/Maharramoff/laravel-best-practices-az) (by [Maharramoff](https://github.com/Maharramoff))
-
-[العربية](arabic.md) (by [ahmedsaoud31](https://github.com/ahmedsaoud31))
-
-[اردو](urdu.md) (by [RizwanAshraf1](https://github.com/RizwanAshraf1))
-
-[![Laravel example app](/images/laravel-real-world-banner.png?raw=true)](https://github.com/alexeymezenin/laravel-realworld-example-app)
+![Wild Alaskan Company Laravel best practices](/images/WildAlaskanCompanyLogo.png)
 
 ## Contents
-
 [Single responsibility principle](#single-responsibility-principle)
 
 [Methods should do just one thing](#methods-should-do-just-one-thing)
@@ -67,6 +14,8 @@ Translations:
 [Don't repeat yourself (DRY)](#dont-repeat-yourself-dry)
 
 [Prefer to use Eloquent over using Query Builder and raw SQL queries. Prefer collections over arrays](#prefer-to-use-eloquent-over-using-query-builder-and-raw-sql-queries-prefer-collections-over-arrays)
+
+[Use Query Builder Where Extensions](#use-query-builder-where-extensions)
 
 [Mass assignment](#mass-assignment)
 
@@ -278,7 +227,7 @@ public function store(Request $request)
     if ($request->hasFile('image')) {
         $request->file('image')->move(public_path('images') . 'temp');
     }
-    
+
     ...
 }
 ```
@@ -363,7 +312,7 @@ WHERE EXISTS (SELECT *
               WHERE `articles`.`user_id` = `users`.`id`
               AND EXISTS (SELECT *
                           FROM `profiles`
-                          WHERE `profiles`.`user_id` = `users`.`id`) 
+                          WHERE `profiles`.`user_id` = `users`.`id`)
               AND `users`.`deleted_at` IS NULL)
 AND `verified` = '1'
 AND `active` = '1'
@@ -374,6 +323,21 @@ Good:
 
 ```php
 Article::has('user.profile')->verified()->latest()->get();
+```
+
+[🔝 Back to contents](#contents)
+
+### Use Query Builder Where Extensions
+Query builder provides a [number of additional `where()` clauses](https://laravel.com/docs/12.x/queries#where-clauses) that can be helpful to make the intention of a query more clear.
+
+Bad:
+```
+$activePosts = Post::where('deleted_at', null)->get()
+```
+
+Good:
+```
+$activePosts = Post::whereNull('deleted_at')->get();
 ```
 
 [🔝 Back to contents](#contents)
